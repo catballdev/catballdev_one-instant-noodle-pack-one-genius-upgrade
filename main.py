@@ -1,9 +1,9 @@
-"""Write the bundled contest entry to the configured output directory."""
+"""Copy the bundled contest entry into the requested output directory."""
 
 import os
 from pathlib import Path
 
-# Anchor the input path to this file, independent of the caller's working directory.
+# Resolve the input beside this script, regardless of the caller's working directory.
 source = Path(__file__).resolve().parent / "line.txt"
 output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
 output_dir.mkdir(parents=True, exist_ok=True)
